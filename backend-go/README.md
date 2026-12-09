@@ -36,7 +36,7 @@ export ATLAS_DATABASE_URL='postgres://atlas:密码@127.0.0.1:5432/atlas?sslmode=
 # 可选：启用 Redis
 export ATLAS_REDIS_ADDR='127.0.0.1:6379'
 
-go mod download
+make tidy
 make run
 ~~~
 
@@ -49,6 +49,7 @@ make run
 
 ~~~bash
 make tools          # 安装固定版本的 sqlc、Goose 和 golangci-lint
+make tidy           # 整理依赖并更新 go.sum
 make fmt            # 格式化 Go 代码
 make test           # 单元测试和已配置的集成测试
 make test-race      # 数据竞争检测

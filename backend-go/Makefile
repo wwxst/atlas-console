@@ -7,7 +7,7 @@ SQLC_VERSION ?= v1.31.1
 GOOSE_VERSION ?= v3.30.2
 GOLANGCI_LINT_VERSION ?= v2.15.0
 
-.PHONY: run build fmt fmt-check test test-race vet lint vuln generate tools migrate-create migrate-status migrate-up verify clean
+.PHONY: run build fmt fmt-check test test-race vet lint vuln generate tools tidy migrate-create migrate-status migrate-up verify clean
 
 run:
 	$(GO) run ./cmd/server
@@ -40,6 +40,9 @@ vuln:
 
 generate:
 	$(SQLC) generate
+
+tidy:
+	$(GO) mod tidy
 
 tools:
 	$(GO) install github.com/sqlc-dev/sqlc/cmd/sqlc@$(SQLC_VERSION)
