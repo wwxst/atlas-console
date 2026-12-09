@@ -1,0 +1,7 @@
+/bin/
+/coverage.out
+/coverage.html
+/configs/config.yaml
+/.env
+/.env.*
+!/configs/config.example.yaml

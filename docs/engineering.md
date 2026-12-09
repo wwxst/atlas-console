@@ -1,6 +1,6 @@
 # Frontend Engineering
 
-This document is the canonical owner for Atlas Console frontend workflow and verification.
+This document is the canonical owner for Atlas Console frontend workflow and verification. The project-wide AI-assisted workflow is defined in [development-workflow.md](development-workflow.md); this document keeps the frontend-specific implementation and verification details.
 
 ## Implementing A Feature
 
@@ -21,12 +21,12 @@ Lucide is the standard icon source. Do not draw replacement SVG icons when Lucid
 
 Run after implementation from the frontend project root (`frontend/`):
 
-```bash
+~~~bash
 cd frontend
 npm test
 npm run lint
 npm run build
-```
+~~~
 
 `npm test` first checks the ordinary-user ID type contracts with the existing TypeScript compiler (`npm run test:types`), then runs the Node service tests. The Snowflake regression parses a list response containing string ID `9007199254740993` and verifies that editing and both status changes preserve it in request URLs. Type contracts live in `frontend/tests/types` and use `frontend/tsconfig.test.json`; runtime tests continue to use Node's built-in test runner.
 
@@ -34,10 +34,10 @@ Session regressions use the real TanStack `QueryObserver` and React server rende
 
 For a visible UI change, also run the development server and inspect the affected workflow in a browser:
 
-```bash
+~~~bash
 cd frontend
 npm run dev
-```
+~~~
 
 Check the supported desktop layout at 1200 px and a wider viewport, keyboard-relevant interactions, light and dark themes when affected, route transitions, loading, empty, error, and populated states as applicable.
 
@@ -47,7 +47,7 @@ Update the document that owns a changed decision:
 
 - Architecture and dependency boundaries: `docs/architecture.md`
 - Shared UI, themes, and viewport behavior: `docs/ui-system.md`
-- Development and verification workflow: `docs/engineering.md`
+- Development and verification workflow: `docs/engineering.md` and the project-wide `docs/development-workflow.md`
 
 Source code is authoritative for current behavior. When documentation drifts, reconcile it with verified code and preserve any still-valid product decision.
 
