@@ -65,3 +65,11 @@ bash -n deploy/test-nginx-forwarded-ip.sh
 ```
 
 Do not claim a check passed unless it was actually run. Do not commit secrets, local environment files, build outputs, or generated test artifacts.
+
+## Go backend foundation
+
+- backend-go/ is a new, separate Go backend foundation. It is not yet wired into production Compose, installation, or release scripts.
+- For Go backend work, read backend-go/AGENTS.md and the relevant documents under backend-go/docs/.
+- Run Go backend commands from backend-go/; use make verify when the required tools and local services are available.
+- backend/ remains the existing Java + Spring Boot application and continues to own its Flyway migrations. Do not mix Flyway history with the new Go backend's Goose migration history.
+- Do not migrate Java business code, alter frontend behavior, or change production deployment wiring as part of work limited to the Go foundation.
