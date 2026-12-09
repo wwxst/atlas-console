@@ -1,4 +1,4 @@
-package httpx
+package httpx_test
 
 import (
 	"encoding/json"
@@ -13,6 +13,7 @@ import (
 
 	"github.com/wwxst/atlas-console/backend-go/internal/platform/apperr"
 	"github.com/wwxst/atlas-console/backend-go/internal/platform/httpserver/middleware"
+	"github.com/wwxst/atlas-console/backend-go/internal/platform/httpx"
 )
 
 func TestWriteErrorUsesApplicationStatusAndSafeMessage(t *testing.T) {
@@ -21,7 +22,7 @@ func TestWriteErrorUsesApplicationStatusAndSafeMessage(t *testing.T) {
 	router := gin.New()
 	router.Use(middleware.RequestID())
 	router.GET("/", func(c *gin.Context) {
-		WriteError(c, logger, apperr.New(http.StatusBadRequest, "invalid_input", "参数不合法"))
+		httpx.WriteError(c, logger, apperr.New(http.StatusBadRequest, "invalid_input", "参数不合法"))
 	})
 
 	response := httptest.NewRecorder()
@@ -31,7 +32,7 @@ func TestWriteErrorUsesApplicationStatusAndSafeMessage(t *testing.T) {
 		t.Fatalf("期望状态码 400，实际 %d", response.Code)
 	}
 
-	var body ErrorResponse
+	var body httpx.ErrorResponse
 	if err := json.Unmarshal(response.Body.Bytes(), &body); err != nil {
 		t.Fatalf("解析错误响应失败：%v", err)
 	}
@@ -48,7 +49,7 @@ func TestWriteErrorDoesNotExposeInternalError(t *testing.T) {
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	router := gin.New()
 	router.GET("/", func(c *gin.Context) {
-		WriteError(c, logger, apperr.Wrap(io.ErrUnexpectedEOF, http.StatusInternalServerError, "internal_error", "数据库密码不应暴露"))
+		httpx.WriteError(c, logger, apperr.Wrap(io.ErrUnexpectedEOF, http.StatusInternalServerError, "internal_error", "数据库密码不应暴露"))
 	})
 
 	response := httptest.NewRecorder()
