@@ -54,6 +54,14 @@
 5. 不把模型的自我评价当作测试证据；没有实际执行的检查不能写成通过。
 6. Agent 使用最小权限。不得把生产数据库管理员凭据、云服务器管理员凭据或生产密钥交给编码 Agent。
 
+### 方法论与工程机制
+
+- **Agentic Coding**：AI Agent 参与需求理解、任务拆分、编码、测试、修复和文档维护；人负责边界、关键决策和批准。
+- **Spec-Driven Development**：先明确需求、业务规则、接口和验收标准，再按确认后的设计实现，减少 AI 猜需求。
+- **测试驱动的 AI 开发**：先把验收条件转成测试场景；缺陷修复优先增加回归测试，再修改代码并重新验证。
+- **Multi-Agent 协作**：默认主开发 Agent 加独立审查会话；只有任务和文件边界清楚时才并行多个开发 Agent。
+- **Harness Engineering**：通过项目指引、可用工具、权限边界、自动化测试、错误反馈、日志和人工审批，构建 Agent 能可靠工作的工程环境。它不是要求引入某个特定框架。
+
 ## 3. 研发流程
 
 ### 阶段 0：判断任务规模
@@ -271,6 +279,9 @@ docs/
 └── development-workflow.md
 ~~~
 
+- 需求模板：[`docs/templates/requirement-template.md`](templates/requirement-template.md)。
+- 技术设计模板：[`docs/templates/technical-design-template.md`](templates/technical-design-template.md)。
+- 任务拆分模板：[`docs/templates/task-breakdown-template.md`](templates/task-breakdown-template.md)。
 - `AGENTS.md` 是仓库通用规则的主要来源。
 - `CLAUDE.md` 可以作为 Claude Code 的入口适配文件，但应引用 `AGENTS.md`，不要复制维护两套相同规则。
 - 不同编码工具读取项目指引的方式可能不同，开始任务时应确认当前工具确实读取了相关文件。
