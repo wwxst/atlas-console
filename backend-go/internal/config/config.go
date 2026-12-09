@@ -119,10 +119,10 @@ func (c Config) Validate() error {
 	}
 
 	if c.Redis.DB < 0 || c.Redis.PoolSize < 0 {
-		return errors.New("Redis DB 和连接池参数不能为负数")
+		return errors.New("redis DB 和连接池参数不能为负数")
 	}
 	if c.Redis.Addr != "" && (c.Redis.DialTimeout <= 0 || c.Redis.ReadTimeout <= 0 || c.Redis.WriteTimeout <= 0) {
-		return errors.New("Redis 超时配置必须大于零")
+		return errors.New("redis 超时配置必须大于零")
 	}
 
 	switch strings.ToLower(c.Logging.Level) {

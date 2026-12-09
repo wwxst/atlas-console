@@ -38,10 +38,11 @@ func validRequestID(value string) bool {
 		return false
 	}
 	for _, char := range value {
-		if !((char >= 'a' && char <= 'z') ||
+		allowed := (char >= 'a' && char <= 'z') ||
 			(char >= 'A' && char <= 'Z') ||
 			(char >= '0' && char <= '9') ||
-			char == '-' || char == '_' || char == '.') {
+			char == '-' || char == '_' || char == '.'
+		if !allowed {
 			return false
 		}
 	}

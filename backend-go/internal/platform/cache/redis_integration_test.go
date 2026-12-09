@@ -28,7 +28,11 @@ func TestRedisConnectionIntegration(t *testing.T) {
 	if err != nil {
 		t.Fatalf("连接测试 Redis 失败：%v", err)
 	}
-	defer client.Close()
+	defer func() {
+		if err := client.Close(); err != nil {
+			t.Errorf("关闭测试 Redis 客户端失败：%v", err)
+		}
+	}()
 
 	if err := client.Ping(ctx).Err(); err != nil {
 		t.Fatalf("Redis PING 失败：%v", err)
