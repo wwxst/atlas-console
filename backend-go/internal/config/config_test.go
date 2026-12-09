@@ -21,7 +21,7 @@ func validConfig() Config {
 			MaxConnLifetime: 30 * time.Minute,
 			ConnectTimeout:  5 * time.Second,
 		},
-		Redis: RedisConfig{PoolSize: 10},
+		Redis:   RedisConfig{PoolSize: 10},
 		Logging: LoggingConfig{Level: "info", Format: "json"},
 	}
 }

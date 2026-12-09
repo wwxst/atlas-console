@@ -6,7 +6,7 @@
 
 ## 技术栈
 
-- Go 1.25
+- Go 1.26
 - Gin：HTTP 路由和中间件
 - PostgreSQL + pgx：数据库连接和连接池
 - sqlc：根据 SQL 生成类型安全的 Go 数据访问代码
@@ -17,17 +17,17 @@
 
 ## 目录约定
 
-- `cmd/`：可执行程序入口。
-- `internal/`：本项目私有代码。
-- `internal/platform/`：数据库、缓存、日志、HTTP 等基础设施。
-- `internal/<业务模块>/`：按业务划分的模块；新增模块必须有自己的 README。
-- `migrations/`：只放 Goose 版本迁移 SQL。
-- `sql/queries/`：sqlc 的查询 SQL 源文件。
-- `docs/`：架构、开发、数据库、发布和排障文档。
+- cmd/：可执行程序入口。
+- internal/：本项目私有代码。
+- internal/platform/：数据库、缓存、日志、HTTP 等基础设施。
+- internal/<业务模块>/：按业务划分的模块；新增模块必须有自己的 README。
+- migrations/：只放 Goose 版本迁移 SQL。
+- sql/queries/：sqlc 的查询 SQL 源文件。
+- docs/：架构、开发、数据库、发布和排障文档。
 
 ## 本地启动
 
-需要 Go 1.25 或兼容的较新版本、PostgreSQL。Redis 当前为可选依赖；配置 Redis 地址后，应用启动时会检查连接。
+需要 Go 1.26 或兼容的较新版本、PostgreSQL。Redis 当前为可选依赖；配置 Redis 地址后，应用启动时会检查连接。
 
 ~~~bash
 cd backend-go
@@ -42,8 +42,8 @@ make run
 
 健康检查：
 
-- `GET /health/live`：进程存活检查，不依赖数据库。
-- `GET /health/ready`：检查 PostgreSQL；配置了 Redis 时也检查 Redis。
+- GET /health/live：进程存活检查，不依赖数据库。
+- GET /health/ready：检查 PostgreSQL；配置了 Redis 时也检查 Redis。
 
 ## 常用命令
 
@@ -61,11 +61,11 @@ make migrate-up     # 执行待处理迁移
 make verify         # 执行完整本地质量检查
 ~~~
 
-迁移命令需要设置 `DATABASE_URL` 或 `ATLAS_DATABASE_URL`。生产环境执行迁移前必须先完成备份和恢复验证。
+迁移命令需要设置 DATABASE_URL 或 ATLAS_DATABASE_URL。生产环境执行迁移前必须先完成备份和恢复验证。
 
 ## 当前边界
 
-1. 现有 `backend/` Java + Spring Boot + Flyway 项目保持不变。
+1. 现有 backend/ Java + Spring Boot + Flyway 项目保持不变。
 2. 本目录的 Go 后端使用独立的 Goose 迁移历史，不混用 Flyway 的版本表。
 3. 当前没有迁移任何 Java 业务表或数据。业务表结构由后续需求确认后，再创建第一份 Goose 迁移。
 4. 本工程暂不接入现有生产 Compose、安装器和发布流程。
