@@ -72,7 +72,7 @@ export function subscribeAuthTokens(listener: () => void): () => void {
 interface RefreshResponse {
   code: number
   msg: string | null
-  data: { accessToken: string } | null
+  data: { accessToken: string; refreshToken: string } | null
 }
 
 interface RefreshAttempt {
@@ -93,7 +93,7 @@ async function requestNewAccessToken(refreshToken: string): Promise<string> {
   )
 
   const data = response.data
-  if (data?.code !== 200 || !data.data?.accessToken) {
+  if (data?.code !== 200 || !data.data?.accessToken || !data.data?.refreshToken) {
     throw new Error(data?.msg ?? '刷新登录状态失败')
   }
 
@@ -101,8 +101,8 @@ async function requestNewAccessToken(refreshToken: string): Promise<string> {
     throw new Error('登录状态已变更')
   }
 
-  sessionStorage.setItem(ACCESS_TOKEN_KEY, data.data.accessToken)
-  authTokenEvents.dispatchEvent(new Event('change'))
+  // Refresh Token 每次轮换，必须同时保存新 Access Token 与新 Refresh Token。
+  saveAuthTokens(data.data.accessToken, data.data.refreshToken)
   return data.data.accessToken
 }
 

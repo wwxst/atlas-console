@@ -170,7 +170,7 @@ test('refreshes on 401 and retries the original request once', async () => {
   const refreshUrls: string[] = []
   installAdapter(refreshClient, (config) => {
     refreshUrls.push(String((config as { url?: string }).url))
-    return ok({ accessToken: 'new-access' })
+    return ok({ accessToken: 'new-access', refreshToken: 'refresh-2' })
   })
 
   const resourceAuth: (string | undefined)[] = []
@@ -186,6 +186,7 @@ test('refreshes on 401 and retries the original request once', async () => {
   assert.ok(refreshUrls[0].includes('/auth/refresh'))
   assert.deepEqual(resourceAuth, ['Bearer old-access', 'Bearer new-access'])
   assert.equal(getAccessToken(), 'new-access')
+  assert.equal(getRefreshToken(), 'refresh-2')
   clearAuthTokens()
 })
 
@@ -236,7 +237,7 @@ test('merges simultaneous 401 responses into one refresh and retries each reques
   let refreshCount = 0
   installAdapter(refreshClient, () => {
     refreshCount += 1
-    return ok({ accessToken: 'new-access' })
+    return ok({ accessToken: 'new-access', refreshToken: 'refresh-2' })
   })
 
   let initial401Count = 0
@@ -262,6 +263,7 @@ test('merges simultaneous 401 responses into one refresh and retries each reques
   assert.equal(requestCount, 6)
   assert.deepEqual(responses.map((response) => response.status), [200, 200, 200])
   assert.equal(getAccessToken(), 'new-access')
+  assert.equal(getRefreshToken(), 'refresh-2')
   clearAuthTokens()
 })
 
@@ -269,7 +271,7 @@ test('keeps refreshed tokens when the retried request fails with a server error'
   clearAuthTokens()
   saveAuthTokens('old-access', 'refresh-1')
 
-  installAdapter(refreshClient, () => ok({ accessToken: 'new-access' }))
+  installAdapter(refreshClient, () => ok({ accessToken: 'new-access', refreshToken: 'refresh-2' }))
   let resourceCount = 0
   installAdapter(http, () => {
     resourceCount += 1
@@ -280,7 +282,7 @@ test('keeps refreshed tokens when the retried request fails with a server error'
 
   assert.equal(resourceCount, 2)
   assert.equal(getAccessToken(), 'new-access')
-  assert.equal(getRefreshToken(), 'refresh-1')
+  assert.equal(getRefreshToken(), 'refresh-2')
   clearAuthTokens()
 })
 
@@ -297,7 +299,7 @@ test('an old refresh response cannot overwrite a newer login', async () => {
   const request = http.get('/sys-user/sys-users')
   await new Promise((resolve) => setTimeout(resolve, 0))
   saveAuthTokens('new-login-access', 'new-login-refresh')
-  finishRefresh?.(ok({ accessToken: 'stale-refresh-access' }))
+  finishRefresh?.(ok({ accessToken: 'stale-refresh-access', refreshToken: 'stale-refresh-2' }))
 
   await assert.rejects(() => request)
   assert.equal(getAccessToken(), 'new-login-access')
@@ -312,7 +314,7 @@ test('retries at most once and clears tokens when the retry also fails', async (
   let refreshCount = 0
   installAdapter(refreshClient, () => {
     refreshCount += 1
-    return ok({ accessToken: 'new-access' })
+    return ok({ accessToken: 'new-access', refreshToken: 'refresh-2' })
   })
 
   let resourceCount = 0
@@ -352,7 +354,7 @@ test('does not attempt refresh when no refresh token is stored', async () => {
   let refreshCount = 0
   installAdapter(refreshClient, () => {
     refreshCount += 1
-    return ok({ accessToken: 'new-access' })
+    return ok({ accessToken: 'new-access', refreshToken: 'refresh-2' })
   })
   installAdapter(http, () => unauthorized())
 

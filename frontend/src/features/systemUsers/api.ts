@@ -5,12 +5,13 @@ import { http } from '../../services/http.ts'
 export type SysUserStatus = 0 | 1
 
 export interface SysUser {
-  id: number
+  id: string
   username: string
   nickname: string
   avatar?: string | null
   status: SysUserStatus
   online: boolean
+  isInitial: boolean
   createdAt: string
   updatedAt: string
 }
@@ -53,7 +54,7 @@ export async function getSysUsers(query: SysUserQuery): Promise<PageResult<SysUs
   return requireApiData(response.data)
 }
 
-export async function updateSysUserStatus(id: number, status: SysUserStatus): Promise<void> {
+export async function updateSysUserStatus(id: string, status: SysUserStatus): Promise<void> {
   const response = await http.patch<ApiResult<null>>(`/sys-user/sys-users/${id}/status`, { status })
   requireApiSuccess(response.data)
 }
@@ -63,12 +64,12 @@ export async function createSysUser(input: CreateSysUserInput): Promise<SysUser>
   return requireApiData(response.data)
 }
 
-export async function updateSysUser(id: number, input: UpdateSysUserInput): Promise<SysUser> {
+export async function updateSysUser(id: string, input: UpdateSysUserInput): Promise<SysUser> {
   const response = await http.put<ApiResult<SysUser>>(`/sys-user/sys-users/${id}`, input)
   return requireApiData(response.data)
 }
 
-export async function updateSysUserWithAvatar(id: number, input: UpdateSysUserInput, avatarFile?: File): Promise<SysUser> {
+export async function updateSysUserWithAvatar(id: string, input: UpdateSysUserInput, avatarFile?: File): Promise<SysUser> {
   const savedUser = await updateSysUser(id, input)
   if (!avatarFile) return savedUser
   try {
@@ -78,17 +79,17 @@ export async function updateSysUserWithAvatar(id: number, input: UpdateSysUserIn
   }
 }
 
-export async function resetSysUserPassword(id: number, password: string): Promise<void> {
+export async function resetSysUserPassword(id: string, password: string): Promise<void> {
   const response = await http.patch<ApiResult<null>>(`/sys-user/sys-users/${id}/password`, { password })
   requireApiSuccess(response.data)
 }
 
-export async function deleteSysUser(id: number): Promise<void> {
+export async function deleteSysUser(id: string): Promise<void> {
   const response = await http.delete<ApiResult<null>>(`/sys-user/sys-users/${id}`)
   requireApiSuccess(response.data)
 }
 
-export async function uploadSysUserAvatar(id: number, file: File): Promise<SysUser> {
+export async function uploadSysUserAvatar(id: string, file: File): Promise<SysUser> {
   const formData = new FormData()
   formData.append('file', file)
   const response = await http.post<ApiResult<SysUser>>(`/sys-user/sys-users/${id}/avatar`, formData)
