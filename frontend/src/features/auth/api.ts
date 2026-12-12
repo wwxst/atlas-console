@@ -5,7 +5,7 @@ import { http } from '../../services/http.ts'
 export const CURRENT_SYS_USER_QUERY_KEY = ['current-sys-user'] as const
 
 export interface SysUserInfo {
-  id: number
+  id: string
   username: string
   nickname: string
 }

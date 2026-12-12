@@ -28,7 +28,7 @@ function parseStatus(value: string | null): UserStatus | undefined {
 }
 
 function getDisplayName(user: User): string {
-  return user.nickname || user.phone || user.email || `用户 ${user.userNo}`
+  return user.nickname || user.phone || user.email || `用户 ${user.id}`
 }
 
 function getInitials(user: User): string {
@@ -135,7 +135,7 @@ export default function UsersPage() {
           {usersQuery.isError && <tr><td colSpan={9}><div className={styles.state}><p role="alert">用户列表加载失败，请重试。</p><AppButton icon={<RotateCcw size={15} />} onClick={() => void usersQuery.refetch()}>重试</AppButton></div></td></tr>}
           {usersQuery.isSuccess && records.length === 0 && <tr><td colSpan={9}><EmptyState description="没有符合当前条件的用户" /></td></tr>}
           {records.map((user) => <tr key={user.id}>
-            <td className={styles.userId}>{user.userNo}</td>
+            <td className={styles.userId}>{user.id}</td>
             <td className={styles.avatarCell}><Avatar size={30} src={user.avatar ?? undefined}>{getInitials(user)}</Avatar></td>
             <td className={styles.userName}><strong>{getDisplayName(user)}</strong></td>
             <td><span className={`${styles.contact} ${styles.contactPhone}`}>{user.phone || '未绑定'}</span></td>

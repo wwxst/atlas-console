@@ -124,7 +124,7 @@ export default function SystemUsersPage() {
     refetchInterval: 30_000,
   })
   const statusMutation = useMutation({
-    mutationFn: ({ id, status }: { id: number; status: SysUserStatus }) => updateSysUserStatus(id, status),
+    mutationFn: ({ id, status }: { id: string; status: SysUserStatus }) => updateSysUserStatus(id, status),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['system-users'] }),
   })
   const createMutation = useMutation({
@@ -136,7 +136,7 @@ export default function SystemUsersPage() {
     onError: (error) => setFormError(getApiErrorMessage(error, '新增系统用户失败，请检查输入后重试。')),
   })
   const updateMutation = useMutation({
-    mutationFn: ({ id, input, avatarFile }: { id: number; input: UpdateSysUserInput; avatarFile?: File }) => updateSysUserWithAvatar(id, input, avatarFile),
+    mutationFn: ({ id, input, avatarFile }: { id: string; input: UpdateSysUserInput; avatarFile?: File }) => updateSysUserWithAvatar(id, input, avatarFile),
     onSuccess: (saved) => { setFormError(null); setAvatarPreview(null); setEditor(null); setSelectedUser((current) => current?.id === saved.id ? saved : current); void queryClient.invalidateQueries({ queryKey: ['system-users'] }) },
     onError: (error) => {
       if (error instanceof PartialSysUserUpdateError) {
@@ -150,7 +150,7 @@ export default function SystemUsersPage() {
     },
   })
   const passwordMutation = useMutation({
-    mutationFn: ({ id, password }: { id: number; password: string }) => resetSysUserPassword(id, password),
+    mutationFn: ({ id, password }: { id: string; password: string }) => resetSysUserPassword(id, password),
     onSuccess: () => { setFormError(null); setPasswordUser(null) },
     onError: (error) => setFormError(getApiErrorMessage(error, '重置密码失败，请检查输入后重试。')),
   })
@@ -305,8 +305,8 @@ export default function SystemUsersPage() {
             <td><StatusIndicator tone={user.status === 1 ? 'success' : 'danger'}>{user.status === 1 ? '正常' : '已停用'}</StatusIndicator></td>
             <td><div className={styles.rowActions}>
               <button type="button" className={styles.viewButton} onClick={() => openDetails(user)}><Eye size={15} />查看</button>
-              <button type="button" className={styles.statusButton} aria-busy={statusMutation.isPending && statusMutation.variables?.id === user.id} disabled={user.id === 1 || (statusMutation.isPending && statusMutation.variables?.id === user.id)} onClick={() => statusMutation.mutate({ id: user.id, status: user.status === 1 ? 0 : 1 })}><Power size={15} />{user.status === 1 ? '停用' : '启用'}</button>
-              <button type="button" className={styles.deleteButton} disabled={user.id === 1 || deleteMutation.isPending} title={user.id === 1 ? '超级管理员不允许删除' : undefined} onClick={() => { if (window.confirm(`确定删除系统用户“${user.username}”吗？`)) deleteMutation.mutate(user.id) }}><Trash2 size={15} />{deleteMutation.isPending && deleteMutation.variables === user.id ? '删除中...' : '删除'}</button>
+              <button type="button" className={styles.statusButton} aria-busy={statusMutation.isPending && statusMutation.variables?.id === user.id} disabled={user.isInitial || (statusMutation.isPending && statusMutation.variables?.id === user.id)} onClick={() => statusMutation.mutate({ id: user.id, status: user.status === 1 ? 0 : 1 })}><Power size={15} />{user.status === 1 ? '停用' : '启用'}</button>
+              <button type="button" className={styles.deleteButton} disabled={user.isInitial || deleteMutation.isPending} title={user.isInitial ? '超级管理员不允许删除' : undefined} onClick={() => { if (window.confirm(`确定删除系统用户“${user.username}”吗？`)) deleteMutation.mutate(user.id) }}><Trash2 size={15} />{deleteMutation.isPending && deleteMutation.variables === user.id ? '删除中...' : '删除'}</button>
             </div></td>
           </tr>)}
         </tbody>

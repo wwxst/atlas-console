@@ -35,7 +35,7 @@ export default function SidebarVersion({ collapsed }: { collapsed: boolean }) {
     queryFn: getCurrentSysUser,
     retry: false,
   })
-  const isSuperAdmin = currentUser.data?.id === 1
+  const isSuperAdmin = currentUser.data?.id === '1'
   const deployment = useQuery({
     queryKey: ['deployment-status'],
     queryFn: getDeploymentStatus,

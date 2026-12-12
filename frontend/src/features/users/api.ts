@@ -6,7 +6,6 @@ export type UserStatus = 0 | 1
 
 export interface User {
   id: string
-  userNo: string
   phone?: string | null
   email?: string | null
   nickname?: string | null
